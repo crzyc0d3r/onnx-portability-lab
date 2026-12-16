@@ -1,10 +1,9 @@
 # ONNX Portability Lab
 
-A minimal, end-to-end demo of model portability with [ONNX](https://github.com/onnx/onnx):
-train models in scikit-learn, export them to ONNX with
-[sklearn-onnx](https://github.com/onnx/sklearn-onnx), and serve them with
-[ONNX Runtime](https://github.com/microsoft/onnxruntime) — verifying along the
-way that the exported graphs actually reproduce the original models.
+Train models in scikit-learn, export them to [ONNX](https://github.com/onnx/onnx)
+with [sklearn-onnx](https://github.com/onnx/sklearn-onnx), then compare
+[ONNX Runtime](https://github.com/microsoft/onnxruntime) predictions with
+the scikit-learn models' predicted labels and probabilities.
 
 ## What ONNX is (and why it matters)
 
@@ -62,15 +61,7 @@ longer need to agree on a framework — or even a language.
 
 ## Pipeline
 
-```mermaid
-flowchart LR
-    A[Breast cancer dataset] --> B[scikit-learn training\nLogReg pipeline + RandomForest]
-    B --> C[skl2onnx export\nconvert_sklearn]
-    C --> D[.onnx artifacts\nmodels/*.onnx]
-    D --> E[onnxruntime\nInferenceSession CPU]
-    E --> F[Parity check\nlabels + probabilities]
-    E --> G[Latency benchmark\nsklearn vs ONNX Runtime]
-```
+![ONNX Portability Lab · Architecture and data flow](docs/architecture.svg)
 
 ## Running it
 
